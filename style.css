@@ -1,0 +1,393 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #010108;
+  color: white;
+  font-family: "Poppins", sans-serif;
+}
+
+/* FULL SCREEN UNIVERSE */
+
+#universe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  cursor: crosshair;
+}
+
+/* MAIN CONTENT */
+
+.content {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: top;
+
+  text-align: start;
+  pointer-events: none;
+
+  transition: opacity 1s ease;
+}
+
+.small-title {
+  color: #c3a8ff;
+  font-size: 10px;
+  letter-spacing: 6px;
+  margin-bottom: 22px;
+  animation: fadeIn 2s ease;
+}
+
+.content h1 {
+  font-family: "Cormorant Garamond", serif;
+
+  font-size: clamp(45px, 8vw, 100px);
+  font-weight: 400;
+  letter-spacing: 3px;
+
+  background: linear-gradient(120deg, #ffffff, #d5baff, #8bcfff, #ffffff);
+
+  background-size: 200% auto;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: titleGlow 5s linear infinite;
+
+  filter: drop-shadow(0 0 25px #b17cff55);
+}
+
+.content p {
+  margin-top: 15px;
+
+  color: #d0c9e8;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(17px, 2vw, 25px);
+
+  letter-spacing: 2px;
+}
+
+.instruction {
+  margin-top: 65px;
+
+  color: #e1d7ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+
+  animation: floating 3s ease-in-out infinite;
+}
+
+.click-icon {
+  color: #f6d9ff;
+  font-size: 19px;
+  margin: 0 10px;
+
+  text-shadow: 0 0 15px #d6a4ff;
+}
+
+.bottom-text {
+  position: absolute;
+  bottom: 30px;
+
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: #9d8fbd;
+
+  opacity: 0.7;
+}
+
+/* WISH FORM */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 10, 0.45);
+  backdrop-filter: blur(8px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: 0.4s;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wish-card {
+  width: min(90%, 420px);
+
+  padding: 40px 30px;
+
+  text-align: center;
+
+  border: 1px solid rgba(198, 164, 255, 0.35);
+  border-radius: 25px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(20, 15, 53, 0.97),
+    rgba(5, 7, 25, 0.98)
+  );
+
+  box-shadow:
+    0 0 50px rgba(135, 82, 255, 0.2),
+    inset 0 0 30px rgba(130, 80, 255, 0.07);
+
+  transform: translateY(25px) scale(0.9);
+
+  transition: 0.5s;
+}
+
+.overlay.active .wish-card {
+  transform: translateY(0) scale(1);
+}
+
+.card-star {
+  font-size: 35px;
+  color: #ffe6a1;
+
+  text-shadow: 0 0 25px #ffce6b;
+
+  animation: pulse 2s infinite;
+}
+
+.wish-card h2 {
+  margin: 15px 0;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  font-weight: 400;
+
+  color: #e6d5ff;
+}
+
+.wish-card p {
+  color: #b7afd2;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.wish-card input {
+  width: 100%;
+  padding: 16px;
+
+  outline: none;
+
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(190, 160, 255, 0.4);
+  border-radius: 12px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+
+  transition: 0.3s;
+}
+
+.wish-card input:focus {
+  border-color: #c4a1ff;
+  box-shadow: 0 0 20px #9a6dff44;
+}
+
+.wish-card input::placeholder {
+  color: #9388ae;
+}
+
+.wish-card button {
+  width: 100%;
+  padding: 15px;
+
+  margin-top: 20px;
+
+  border: none;
+  border-radius: 30px;
+
+  cursor: pointer;
+
+  background: linear-gradient(100deg, #8e5bda, #5c8dff, #b07bff);
+
+  color: white;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  transition: 0.3s;
+}
+
+.wish-card button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 0 25px #a77aff99;
+}
+
+.wish-card .cancel {
+  width: auto;
+  margin-top: 12px;
+  padding: 8px 20px;
+
+  color: #aaa0c7;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* MESSAGE */
+
+.message {
+  position: fixed;
+  bottom: 12%;
+  left: 50%;
+
+  transform: translate(-50%, 20px);
+
+  z-index: 5;
+
+  width: 90%;
+  text-align: center;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+
+  color: #ffe5bd;
+
+  text-shadow: 0 0 20px #ffce86;
+
+  opacity: 0;
+  transition: 1s;
+
+  pointer-events: none;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* WISH LABEL */
+
+.wish-label {
+  position: fixed;
+  z-index: 4;
+
+  pointer-events: none;
+
+  color: white;
+  font-size: 11px;
+
+  text-shadow: 0 0 15px #fff;
+
+  opacity: 0;
+  transform: translate(-50%, -100%);
+
+  transition: opacity 1s;
+}
+
+/* ANIMATIONS */
+
+@keyframes titleGlow {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .small-title {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .content h1 {
+    letter-spacing: 1px;
+  }
+
+  .instruction {
+    margin-top: 45px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .wish-card {
+    padding: 30px 22px;
+  }
+
+  .bottom-text {
+    font-size: 7px;
+    letter-spacing: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content *,
+  .wish-card,
+  .overlay,
+  .message {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

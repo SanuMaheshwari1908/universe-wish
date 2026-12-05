@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Wish Upon A Galaxy | Cosmic Dreams</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Full Screen Galaxy -->
+    <canvas id="universe"></canvas>
+
+    <!-- Main Content -->
+    <main class="content" id="content">
+      <!-- <div class="small-title">✦ A LITTLE MAGIC IN THE UNIVERSE ✦</div> -->
+
+      <h1>Wish Upon A Galaxy</h1>
+
+      <!-- <p>Every star has a story. Every heart has a wish.</p> -->
+
+      <div class="instruction">
+        <span class="click-icon">✧</span>
+        Click anywhere in the universe to make a wish
+        <span class="click-icon">✧</span>
+      </div>
+
+      <div class="bottom-text">YOUR DREAMS BELONG TO THE UNIVERSE</div>
+    </main>
+
+    <!-- Wish Form -->
+    <div class="overlay" id="overlay">
+      <div class="wish-card">
+        <div class="card-star">✦</div>
+
+        <h2>Make A Wish</h2>
+
+        <p>Close your eyes, believe in magic and write your heart's desire.</p>
+
+        <input
+          type="text"
+          id="wishInput"
+          maxlength="100"
+          placeholder="Type your wish here..."
+          autocomplete="off"
+        />
+
+        <button id="releaseWish">Release My Wish <span>✧</span></button>
+
+        <button class="cancel" id="cancelWish">Maybe Later</button>
+      </div>
+    </div>
+
+    <!-- Animation Message -->
+    <div class="message" id="message">Your wish is becoming a star ✨</div>
+
+    <!-- Wish Star Label -->
+    <div class="wish-label" id="wishLabel"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
